@@ -1,0 +1,25 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: revo_br
+      POSTGRES_USER: revo_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-revo_dev_pass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/001_revo_full_schema.sql:/docker-entrypoint-initdb.d/001_revo_full_schema.sql
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --dev --bind 0.0.0.0
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"

@@ -1,0 +1,10 @@
+* text=auto
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.uasset binary
+*.umap binary
+*.pak binary
+*.apk binary
+*.ipa binary
+*.exe binary

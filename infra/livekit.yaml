@@ -1,0 +1,10 @@
+port: 7880
+rtc:
+  port_range_start: 50000
+  port_range_end: 60000
+  use_external_ip: true
+turn:
+  enabled: true
+  domain: turn.revo-game.example.com
+  tls_port: 5349
+  udp_port: 3478

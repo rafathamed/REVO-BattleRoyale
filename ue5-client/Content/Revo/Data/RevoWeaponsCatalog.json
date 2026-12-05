@@ -1,0 +1,9 @@
+[
+  { "Name": "RV47_Assault",   "Category": "AR",      "Damage": 47, "FireRate": 0.100, "MagSize": 30, "ReloadSec": 2.4, "RangeCm": 45000, "VerticalRecoil": 1.35, "AmmoType": "7.62mm" },
+  { "Name": "RVM4_Tactical",  "Category": "AR",      "Damage": 41, "FireRate": 0.086, "MagSize": 30, "ReloadSec": 2.1, "RangeCm": 42000, "VerticalRecoil": 0.92, "AmmoType": "5.56mm" },
+  { "Name": "RV_Viper9",      "Category": "SMG",     "Damage": 34, "FireRate": 0.068, "MagSize": 35, "ReloadSec": 1.8, "RangeCm": 22000, "VerticalRecoil": 0.65, "AmmoType": "9mm" },
+  { "Name": "RV_Bolt308",     "Category": "SNIPER",  "Damage": 92, "FireRate": 1.450, "MagSize": 5,  "ReloadSec": 3.1, "RangeCm": 95000, "VerticalRecoil": 2.80, "AmmoType": "7.62mm" },
+  { "Name": "RV_Breacher12",  "Category": "SHOTGUN", "Damage": 24, "FireRate": 0.720, "MagSize": 6,  "ReloadSec": 2.9, "RangeCm": 6500,  "VerticalRecoil": 2.40, "AmmoType": "12Gauge" },
+  { "Name": "RV_Sidearm9",    "Category": "PISTOL",  "Damage": 29, "FireRate": 0.170, "MagSize": 15, "ReloadSec": 1.5, "RangeCm": 15000, "VerticalRecoil": 0.55, "AmmoType": "9mm" },
+  { "Name": "RV_CombatBlade", "Category": "MELEE",   "Damage": 65, "FireRate": 0.550, "MagSize": 0,  "ReloadSec": 0.0, "RangeCm": 210,   "VerticalRecoil": 0.00, "AmmoType": "None" }
+]

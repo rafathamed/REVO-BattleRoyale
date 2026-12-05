@@ -1,0 +1,11 @@
+.env
+backend/node_modules/
+backend/dist/
+ue5-client/Binaries/
+ue5-client/DerivedDataCache/
+ue5-client/Intermediate/
+ue5-client/Saved/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision

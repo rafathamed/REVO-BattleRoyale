@@ -1,0 +1,93 @@
+name: REVO Backend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: TypeScript build and cross-platform integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: revo_br
+          POSTGRES_USER: revo_admin
+          POSTGRES_PASSWORD: ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U revo_admin -d revo_br"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      PORT: "4000"
+      NODE_ENV: test
+      DATABASE_URL: postgres://revo_admin:ci_password@127.0.0.1:5432/revo_br
+      REDIS_URL: redis://127.0.0.1:6379
+      JWT_SECRET: ci_only_revo_jwt_secret_replace_never_use_in_production_64_chars
+      DEDICATED_SERVER_SECRET: ci_only_dedicated_server_secret_replace_in_production
+      DEDICATED_SERVER_HOST: 127.0.0.1
+      DEDICATED_SERVER_PORT: "7777"
+      LIVEKIT_WS_URL: ws://127.0.0.1:7880
+      TEST_BACKEND_URL: http://127.0.0.1:4000
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm install --no-audit --no-fund
+      - name: Create database schema
+        run: |
+          PGPASSWORD=ci_password psql -h 127.0.0.1 -U revo_admin -d revo_br -v ON_ERROR_STOP=1 -f backend/sql/001_revo_full_schema.sql
+      - name: Compile TypeScript
+        working-directory: backend
+        run: npm run build
+      - name: Start backend and wait for health
+        working-directory: backend
+        run: |
+          node dist/server.js > "$RUNNER_TEMP/revo-backend.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/revo-backend.pid"
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4000/health; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/revo-backend.log"
+          exit 1
+      - name: Run cross-platform E2E test
+        working-directory: backend
+        run: npm run test:e2e
+      - name: Stop backend
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/revo-backend.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/revo-backend.pid")" 2>/dev/null || true
+          fi

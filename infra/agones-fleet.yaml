@@ -1,0 +1,24 @@
+apiVersion: "agones.dev/v1"
+kind: Fleet
+metadata:
+  name: revo-br-dedicated-fleet
+  namespace: revo-gameservers
+spec:
+  replicas: 4
+  scheduling: Packed
+  template:
+    spec:
+      ports:
+        - name: game-udp
+          containerPort: 7777
+          protocol: UDP
+      health: { initialDelaySeconds: 20, periodSeconds: 10 }
+      template:
+        spec:
+          containers:
+            - name: revo-ue5-server
+              image: registry.revo-game.local/revo-br-dedicated:latest
+              args: ["/Game/Maps/REVO_ISLAND", "-log", "-Port=7777"]
+              resources:
+                requests: { memory: "2Gi", cpu: "1000m" }
+                limits: { memory: "4Gi", cpu: "2000m" }
