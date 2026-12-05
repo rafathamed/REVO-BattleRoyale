@@ -31,7 +31,7 @@ npm run test:e2e
 ```
 
 ## Unreal Engine client
-Open `ue5-client/RevoBR.uproject` with Unreal Engine **5.4+**. See [ue5-client/README.md](ue5-client/README.md) for Windows, Android and iOS build prerequisites.
+The project is configured for Unreal Engine **5.4**. Since local Unreal is not required for the selected workflow, follow [CLOUD_BUILD.md](CLOUD_BUILD.md) to connect a managed cloud build service. See [ue5-client/README.md](ue5-client/README.md) for engine/build details.
 
 The game map names are placeholders. This repository does not contain cooked maps, characters, environment meshes, textures, animations, sounds, VFX, UMG Blueprints or the LiveKit native client plugin. Until those assets and integrations are created, the Unreal project is a source foundation rather than a playable finished battle royale.
 
